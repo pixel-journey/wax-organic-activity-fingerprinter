@@ -16,14 +16,15 @@ The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass)
 | organic demo (28) | HCI `53`, classification `mixed`, flag `neutral` |
 | mechanical demo (28) | HCI `5`, classification `likely_mechanical`, flags `near-zero-variance` and `mechanical-lean` |
 | three timestamps | HCI `45` |
+| `compareFingerprints(organic, mechanical)` | indexDelta `48`, aHigher true |
 | `likely_organic` | starts at `70`. The jittered demo does not reach it. |
 
 ## What is in the repo
 
 | Piece | Role |
 | --- | --- |
-| `examples/engines.ts` | intervals, stats, HCI formula, flags, demos |
-| `examples/engines.test.ts` | the locked indexes above |
+| `examples/engines.ts` | intervals, stats, HCI, flags, demos, **compare** |
+| `examples/engines.test.ts` | locked indexes + compare |
 | `examples/live/hyperion.ts` | optional soft-fail timestamp fetch (not in unit tests) |
 | `app/page.tsx` | interactive demo |
 | Docs | EDUCATION · POLICY · ARCHITECTURE · VERIFICATION-LOG |
@@ -36,19 +37,9 @@ npm test
 npm run dev
 ```
 
-## Best practice and the opposite
-
-**Do** keep the engines pure so the demos stay deterministic.  
-**Do** treat HCI as one weak signal that needs corroboration.  
-**Do** re-check any live Hyperion helper before using it in a host.
-
-**Do not** ban or airdrop from the index alone.  
-**Do not** claim a high score proves a human.  
-**Do not** ignore the small-sample early return of 45.
-
 ## Related
 
-- `wax-behavioral-anomaly-detector`
+- `wax-behavioral-anomaly-detector` (inverse framing: low variance → high anomaly)
 - `wax-temporal-behavior-heatmap`
 
 MIT — Pixel Journey
