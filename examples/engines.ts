@@ -153,6 +153,29 @@ export function fingerprintTimestamps(
   };
 }
 
+/**
+ * Educational side-by-side of two timestamp series (e.g. organic vs mechanical demos).
+ * Does not claim either series is a real account.
+ */
+export function compareFingerprints(
+  a: ActionTimestamp[],
+  b: ActionTimestamp[]
+): {
+  a: FingerprintResult;
+  b: FingerprintResult;
+  indexDelta: number;
+  aHigher: boolean;
+} {
+  const fa = fingerprintTimestamps(a);
+  const fb = fingerprintTimestamps(b);
+  return {
+    a: fa,
+    b: fb,
+    indexDelta: fa.humanityCertaintyIndex - fb.humanityCertaintyIndex,
+    aHigher: fa.humanityCertaintyIndex > fb.humanityCertaintyIndex,
+  };
+}
+
 /** Demo series: irregular human-like gaps (seconds). */
 export function demoOrganicTimestamps(count = 24): ActionTimestamp[] {
   const out: ActionTimestamp[] = [];
