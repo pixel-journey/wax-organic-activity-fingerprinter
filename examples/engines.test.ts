@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  compareFingerprints,
   demoMechanicalTimestamps,
   demoOrganicTimestamps,
   fingerprintTimestamps,
@@ -19,5 +20,14 @@ describe("fingerprintTimestamps", () => {
       "mechanical-lean",
     ]);
     expect(fingerprintTimestamps([1, 2, 3]).humanityCertaintyIndex).toBe(45);
+  });
+
+  it("compareFingerprints ranks organic above mechanical on demos", () => {
+    const row = compareFingerprints(
+      demoOrganicTimestamps(28),
+      demoMechanicalTimestamps(28)
+    );
+    expect(row.aHigher).toBe(true);
+    expect(row.indexDelta).toBe(48);
   });
 });
