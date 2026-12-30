@@ -5,6 +5,8 @@
 
 **One-sentence goal:** Teach pure interval statistics that map coefficient of variation into a 0–100 Humanity Certainty Index, with organic-jitter versus fixed-60 s demos — without claiming identity verification.
 
+Four timestamps stay at index `45`. Five equal `60`-second gaps score `22`. Eight score `24`. Nine hit the floor of `5`. [FOUR-STAMPS.md](FOUR-STAMPS.md).
+
 **Real code:** `npm test`. **Does not** ban, airdrop, or treat the index as proof.
 
 The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass).
